@@ -5,182 +5,158 @@
 <title>Sentence Builder</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+*{
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
 }
 
-body {
-    background: #eeeeee;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-
-.container {
-    width: 900px;
-    background: #fffdf5;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-    text-align: center;
-}
-
-
-h1 {
-    margin-bottom: 35px;
-}
-
-
-/* 카드 영역 */
-
-.builder {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-}
-
-
-.part {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-
-.label {
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-
-/* 움직이는 카드 */
-
-.window {
-
-    width: 220px;
-    height: 80px;
-
-    overflow: hidden;
-
-    border: 3px solid #333;
-
-    background: white;
-
-    border-radius: 10px;
-
-}
-
-
-.words {
-
-    transition: transform 0.3s ease;
-
-}
-
-
-.word {
-
-    height: 80px;
-
+body{
+    background:#e9e9e9;
+    min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-
-    font-size:28px;
-
-    padding:10px;
-
 }
 
 
-
-/* 버튼 */
-
-button {
-
-    margin:8px;
-
-    padding:8px 15px;
-
-    border:none;
-
-    border-radius:8px;
-
-    background:#333;
-
-    color:white;
-
-    cursor:pointer;
-
+.container{
+    width:1200px;
+    background:#fffdf5;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px #999;
+    text-align:center;
 }
 
 
-button:hover {
-
-    background:#555;
-
+h1{
+    margin-bottom:30px;
 }
 
 
-
-/* 결과 */
-
-.result {
-
-    margin-top:40px;
-
-    background:#e5f3ff;
-
-    padding:20px;
-
-    border-radius:12px;
-
-    font-size:28px;
-
-}
-
-
-
-/* 편집 */
-
-.editor {
-
-    margin-top:40px;
-
+.builder{
     display:flex;
-
-    gap:20px;
-
+    flex-wrap:wrap;
     justify-content:center;
+    gap:25px;
+}
+
+
+.card{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+
+.title{
+    font-weight:bold;
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+
+.window{
+    width:220px;
+    height:90px;
+    overflow:hidden;
+    background:white;
+    border:3px solid #333;
+    border-radius:12px;
+}
+
+
+.words{
+    transition:0.3s;
+}
+
+
+.word{
+    height:90px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    padding:10px;
+}
+
+
+button{
+    padding:8px 15px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    background:#333;
+    color:white;
+    cursor:pointer;
+}
+
+
+button:hover{
+    background:#555;
+}
+
+
+.delete{
+    background:#c62828;
+}
+
+
+.add{
+    background:#008000;
+    font-size:18px;
+}
+
+
+.result{
+
+    margin-top:40px;
+    background:#dff1ff;
+    padding:20px;
+    border-radius:12px;
+    font-size:30px;
 
 }
 
 
-.editor div {
+
+.editor{
 
     display:flex;
-
-    flex-direction:column;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:30px;
 
 }
 
 
-textarea {
+
+.editorBox{
+
+    display:flex;
+    flex-direction:column;
+}
+
+
+input{
 
     width:220px;
-
-    height:150px;
-
-    resize:none;
-
-    padding:10px;
-
-    font-size:16px;
+    padding:8px;
+    margin-bottom:5px;
 
 }
+
+
+textarea{
+
+    width:220px;
+    height:150px;
+    padding:10px;
+    resize:none;
+
+}
+
 
 </style>
 
@@ -199,11 +175,17 @@ textarea {
 <div class="builder" id="builder"></div>
 
 
-<div class="result" id="sentence"></div>
+<button class="add" onclick="addCard()">
++ Add Card
+</button>
 
 
 
-<h2>Edit Words</h2>
+<div class="result" id="result"></div>
+
+
+
+<h2>Edit Cards</h2>
 
 
 <div class="editor" id="editor"></div>
@@ -219,158 +201,199 @@ Apply Changes
 
 
 
+
 <script>
 
 
-let data = [
+let cards=[
 
-    [
-        "I",
-        "She",
-        "They",
-        "We"
-    ],
+{
+name:"Subject",
+words:[
+"I",
+"She",
+"They",
+"We"
+]
+},
 
-    [
-        "like",
-        "enjoy",
-        "love",
-        "want"
-    ],
+{
+name:"Verb",
+words:[
+"like",
+"enjoy",
+"love",
+"want"
+]
+},
 
-    [
-        "reading books",
-        "building robots",
-        "playing soccer",
-        "learning English"
-    ]
+{
+name:"Object",
+words:[
+"reading books",
+"building robots",
+"playing soccer"
+]
+}
 
 ];
 
 
 
-let index = [0,0,0];
+let position=[];
 
 
 
-const builder =
-document.getElementById("builder");
+function initialize(){
 
-const editor =
-document.getElementById("editor");
+while(position.length < cards.length){
+
+position.push(0);
+
+}
+
+}
 
 
 
-function createUI(){
+function render(){
+
+
+initialize();
+
+
+let builder=document.getElementById("builder");
+let editor=document.getElementById("editor");
 
 
 builder.innerHTML="";
-
 editor.innerHTML="";
 
 
-data.forEach((part,i)=>{
+
+cards.forEach((card,index)=>{
 
 
-let box=document.createElement("div");
+let div=document.createElement("div");
 
-box.className="part";
+div.className="card";
 
 
-box.innerHTML=`
+div.innerHTML=`
 
-<div class="label">
-Part ${i+1}
+<div class="title">
+${card.name}
 </div>
 
-<button onclick="move(${i},-1)">
+
+<button onclick="move(${index},-1)">
 ▲
 </button>
 
+
 <div class="window">
 
-<div class="words" id="words${i}">
+<div class="words" id="words${index}">
 
 </div>
 
 </div>
 
 
-<button onclick="move(${i},1)">
+<button onclick="move(${index},1)">
 ▼
+</button>
+
+
+<button class="delete"
+onclick="removeCard(${index})">
+Delete
 </button>
 
 `;
 
-builder.appendChild(box);
+
+builder.appendChild(div);
 
 
 
-let textarea=document.createElement("textarea");
 
-textarea.id="edit"+i;
+let edit=document.createElement("div");
 
-textarea.value=part.join("\n");
-
+edit.className="editorBox";
 
 
-let editBox=document.createElement("div");
+edit.innerHTML=`
 
-editBox.innerHTML=
-`<b>Part ${i+1}</b>`;
+<b>Card ${index+1}</b>
 
-editBox.appendChild(textarea);
+<input id="name${index}"
+value="${card.name}">
 
 
-editor.appendChild(editBox);
+<textarea id="text${index}">
+${card.words.join("\n")}
+</textarea>
 
+`;
+
+
+editor.appendChild(edit);
 
 
 });
 
 
 
-refreshWords();
+updateCards();
+
 
 }
 
 
 
 
-function refreshWords(){
+
+function updateCards(){
 
 
-data.forEach((part,i)=>{
+cards.forEach((card,i)=>{
 
 
-let element=
-document.getElementById("words"+i);
+let box=document.getElementById(
+"words"+i
+);
 
 
-element.innerHTML="";
+if(!box)return;
 
 
-part.forEach(word=>{
+box.innerHTML="";
+
+
+card.words.forEach(word=>{
 
 
 let div=document.createElement("div");
 
 div.className="word";
 
-div.innerText=word;
+div.textContent=word;
 
 
-element.appendChild(div);
+box.appendChild(div);
+
+
+});
+
+
+
+box.style.transform=
+`translateY(-${position[i]*90}px)`;
 
 
 });
 
-
-element.style.transform =
-`translateY(-${index[i]*80}px)`;
-
-
-});
 
 
 updateSentence();
@@ -381,26 +404,24 @@ updateSentence();
 
 
 
-function move(part,amount){
+
+function move(card,amount){
 
 
-index[part]+=amount;
+position[card]+=amount;
 
 
+if(position[card]<0)
 
-if(index[part]<0)
-
-index[part]=data[part].length-1;
-
+position[card]=cards[card].words.length-1;
 
 
-if(index[part]>=data[part].length)
+if(position[card]>=cards[card].words.length)
 
-index[part]=0;
+position[card]=0;
 
 
-
-refreshWords();
+updateCards();
 
 
 }
@@ -412,20 +433,72 @@ refreshWords();
 function updateSentence(){
 
 
-document.getElementById("sentence")
-.innerText =
+let sentence="";
 
-data[0][index[0]]
-+" "
-+
-data[1][index[1]]
-+" "
-+
-data[2][index[2]]
-+".";
+
+cards.forEach((card,i)=>{
+
+
+sentence += 
+(card.words[position[i]] || "")
++" ";
+
+
+});
+
+
+document.getElementById("result")
+.textContent =
+sentence.trim()+".";
 
 
 }
+
+
+
+
+function addCard(){
+
+
+cards.push({
+
+name:"New Part",
+
+words:[
+"Example 1",
+"Example 2",
+"Example 3"
+]
+
+});
+
+
+render();
+
+
+}
+
+
+
+
+
+function removeCard(i){
+
+
+if(cards.length<=1)
+return;
+
+
+cards.splice(i,1);
+
+position.splice(i,1);
+
+
+render();
+
+
+}
+
 
 
 
@@ -433,32 +506,40 @@ data[2][index[2]]
 function applyChanges(){
 
 
-for(let i=0;i<data.length;i++){
+cards.forEach((card,i)=>{
 
 
-let text=
-document.getElementById("edit"+i).value;
+card.name =
+document.getElementById(
+"name"+i
+).value;
 
 
-data[i]=text
+
+card.words =
+document.getElementById(
+"text"+i
+)
+.value
 .split("\n")
 .filter(x=>x.trim()!="");
 
 
-index[i]=0;
+position[i]=0;
+
+
+});
+
+
+render();
 
 
 }
 
 
-createUI();
 
 
-}
-
-
-
-createUI();
+render();
 
 
 </script>
