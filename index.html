@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sentence Builder</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: white;
+    width: 420px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 25px;
+}
+
+.builder {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.window {
+    height: 50px;
+    width: 110px;
+    overflow: hidden;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.words {
+    transition: transform 0.3s ease;
+}
+
+.word {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button {
+    margin: 5px;
+    padding: 6px 12px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #333;
+    color: white;
+}
+
+button:hover {
+    background: #555;
+}
+
+.sentence {
+    margin-top: 30px;
+    padding: 15px;
+    background: #e8f4ff;
+    border-radius: 10px;
+    font-size: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Sentence Builder</h1>
+
+<div class="builder">
+
+    <div class="column">
+        <button onclick="move(0,-1)">▲</button>
+        <div class="window">
+            <div class="words" id="subject"></div>
+        </div>
+        <button onclick="move(0,1)">▼</button>
+    </div>
+
+
+    <div class="column">
+        <button onclick="move(1,-1)">▲</button>
+        <div class="window">
+            <div class="words" id="verb"></div>
+        </div>
+        <button onclick="move(1,1)">▼</button>
+    </div>
+
+
+    <div class="column">
+        <button onclick="move(2,-1)">▲</button>
+        <div class="window">
+            <div class="words" id="object"></div>
+        </div>
+        <button onclick="move(2,1)">▼</button>
+    </div>
+
+</div>
+
+
+<div class="sentence" id="sentence"></div>
+
+</div>
+
+
+<script>
+
+const data = [
+    [
+        "I",
+        "She",
+        "They",
+        "We"
+    ],
+
+    [
+        "like",
+        "enjoy",
+        "love",
+        "want"
+    ],
+
+    [
+        "reading books",
+        "building robots",
+        "playing soccer",
+        "learning English"
+    ]
+];
+
+
+let index = [
+    0,
+    0,
+    0
+];
+
+
+const elements = [
+    document.getElementById("subject"),
+    document.getElementById("verb"),
+    document.getElementById("object")
+];
+
+
+function createWords(){
+
+    for(let i=0;i<3;i++){
+
+        elements[i].innerHTML="";
+
+        data[i].forEach(word=>{
+
+            let div=document.createElement("div");
+            div.className="word";
+            div.textContent=word;
+
+            elements[i].appendChild(div);
+
+        });
+
+    }
+
+    update();
+
+}
+
+
+function move(type, amount){
+
+    index[type]+=amount;
+
+
+    if(index[type]<0)
+        index[type]=data[type].length-1;
+
+
+    if(index[type]>=data[type].length)
+        index[type]=0;
+
+
+    elements[type].style.transform =
+        `translateY(-${index[type]*50}px)`;
+
+
+    update();
+
+}
+
+
+function update(){
+
+    document.getElementById("sentence").textContent =
+        data[0][index[0]]
+        +" "
+        +data[1][index[1]]
+        +" "
+        +data[2][index[2]]
+        +".";
+
+}
+
+
+createWords();
+
+</script>
+
+
+</body>
+</html>
